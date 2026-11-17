@@ -1,0 +1,17 @@
+{
+    "configurations": [
+      {
+        "name": "WOWCube",
+        "compilerPath": "C:/Users/Bober/WOWCube Development Kit/Tools/cpp/bin/clang++.exe",
+        "compilerArgs": ["--target=wasm32-wasi"],
+        "includePath": [
+          "${workspaceFolder}/**",
+          "C:/Users/Bober/WOWCube Development Kit/Tools/cpp/share/",
+          "D:/WOWCube Development Kit/sdk/6.3/cpp/**"
+        ],
+        "cppStandard": "c++17",
+        "intelliSenseMode": "clang-x64"
+      }
+    ],
+    "version": 4
+}
