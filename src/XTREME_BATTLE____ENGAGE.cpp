@@ -30,7 +30,7 @@ void OnInit(Cubios::AppManager &appMgr)
 
 XTREME_BATTLE____ENGAGE::XTREME_BATTLE____ENGAGE()
 {
-    this->gameState = GameState::boss_battle;
+    this->gameState = GameState::fighter_battle;
 
     this->splashScreen = new Cubios::Splashscreen(this, Cubios::SplsParms::e_LeadersDataType::typeNumber);
     this->soul = {0, 6, 120.0f, 120.0f, 6.0f, 0, 0};
@@ -135,7 +135,8 @@ void XTREME_BATTLE____ENGAGE::resolve_soul_hit(uint32_t currentTime)
 
 void XTREME_BATTLE____ENGAGE::on_Start()
 {
-    // this->spawn_test_bullets();
+    // Initialize scene with default background and spawn fighters
+    this->fighterGame.loadScene(Fighter::SceneId::Battle, 1);
 }
 
 void XTREME_BATTLE____ENGAGE::on_Tick(uint32_t currentTime, uint32_t deltaTime)
@@ -151,8 +152,10 @@ void XTREME_BATTLE____ENGAGE::on_Tick(uint32_t currentTime, uint32_t deltaTime)
 
     this->splashScreen->Tick(currentTime, deltaTime);
 
+    // Update fighter state across all active characters and multiple screens
+    this->fighterGame.tick(currentTime, deltaTime, Cubios::TOPOLOGY_twistInfo_t{}, 0);
+
     Game::MovementSystem(this->bullets, deltaTime);
-    // this->resolve_soul_hit(currentTime);
 }
 
 void XTREME_BATTLE____ENGAGE::on_Render(std::array<Cubios::Screen, 3> &screens)
@@ -181,6 +184,10 @@ void XTREME_BATTLE____ENGAGE::draw_game_screen(Cubios::Screen *it)
 
     if (this->started)
     {
+        // Draw background, character spawning visuals, and scene UI per screen
+        this->fighterGame.draw(slot, angle);
+
+        // Bullets layer
         BulletDrawer::Draw(this->bullets, slot, angle);
     }
 
@@ -199,11 +206,6 @@ void XTREME_BATTLE____ENGAGE::draw_game_screen(Cubios::Screen *it)
         DebugDrawer::Twist(angle);
     }
 
-    // if (this->soul.IsOn(this->Module, id))
-    // {
-    //     DebugDrawer::Hits(this->soul.hits);
-    // }
-
     GFX_render();
 
     this->draw_soul(it);
@@ -221,15 +223,17 @@ void XTREME_BATTLE____ENGAGE::draw_soul(Cubios::Screen *it)
 
 void XTREME_BATTLE____ENGAGE::on_PhysicsTick(const std::array<Cubios::Screen, 3> &screens)
 {
+    (void)screens;
 }
 
 void XTREME_BATTLE____ENGAGE::on_Timer(uint8_t timerID)
 {
+    (void)timerID;
 }
 
 void XTREME_BATTLE____ENGAGE::on_Twist(const Cubios::TOPOLOGY_twistInfo_t &twist)
 {
-    this->gameState = GameState::boss_battle;
+    this->fighterGame.onTwist(twist);
     this->screenMap.Refresh(this->Module);
 }
 

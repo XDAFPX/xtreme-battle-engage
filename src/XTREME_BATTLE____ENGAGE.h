@@ -7,6 +7,7 @@
 #include "ScreenMap.h"
 #include "Soul.h"
 #include "Splashscreen.h"
+#include "fighter/FighterGameState.h"
 
 enum GfxObjects {
     soul
@@ -17,6 +18,8 @@ enum GameState {
     boss_battle = 1,
     dialogue = 2,
     own_splash = 3,
+    fighter_battle = 4,
+    character_select = 5,
 };
 
 class XTREME_BATTLE____ENGAGE : public Cubios::Application {
@@ -37,6 +40,8 @@ class XTREME_BATTLE____ENGAGE : public Cubios::Application {
 
     void InitializeResources();
 
+    Fighter::FighterGameState& getFighterGame() { return fighterGame; }
+
    private:
     void init_splashscreen();
     void spawn_test_bullets();
@@ -49,6 +54,7 @@ class XTREME_BATTLE____ENGAGE : public Cubios::Application {
     ScreenMap screenMap;
     Game::BulletStore bullets;
     Soul soul;
+    Fighter::FighterGameState fighterGame;
     bool started;
     int fileTestMask;
     int fileTestError;
