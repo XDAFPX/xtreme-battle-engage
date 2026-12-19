@@ -3,6 +3,7 @@
 #include <vector>
 #include <memory>
 
+
 #include "AppManager.h"
 #include "XTREME_BATTLE____ENGAGE.h"
 #include "BulletDrawer.h"
@@ -47,7 +48,6 @@ void XTREME_BATTLE____ENGAGE::InitializeResources()
     this->Scene.CreateObjectWithID(GfxObjects::soul, new Sprite("g_soul_1.png", Transform(120, 120, 0)));
     this->Scene[GfxObjects::soul]->Color.SetA(255);
 
-    this->init_splashscreen();
 }
 
 void XTREME_BATTLE____ENGAGE::init_splashscreen()
@@ -135,7 +135,7 @@ void XTREME_BATTLE____ENGAGE::resolve_soul_hit(uint32_t currentTime)
 
 void XTREME_BATTLE____ENGAGE::on_Start()
 {
-    this->spawn_test_bullets();
+    // this->spawn_test_bullets();
 }
 
 void XTREME_BATTLE____ENGAGE::on_Tick(uint32_t currentTime, uint32_t deltaTime)
@@ -199,10 +199,10 @@ void XTREME_BATTLE____ENGAGE::draw_game_screen(Cubios::Screen *it)
         DebugDrawer::Twist(angle);
     }
 
-    if (this->soul.IsOn(this->Module, id))
-    {
-        DebugDrawer::Hits(this->soul.hits);
-    }
+    // if (this->soul.IsOn(this->Module, id))
+    // {
+    //     DebugDrawer::Hits(this->soul.hits);
+    // }
 
     GFX_render();
 

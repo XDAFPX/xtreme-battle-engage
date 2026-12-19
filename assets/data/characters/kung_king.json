@@ -1,0 +1,6 @@
+{
+    "max_health": 120,
+    "max_ultimate": 150,
+    "sprite": "g_soul_1.png",
+    "abilities": ["spiral", "rain", "parry"]
+}

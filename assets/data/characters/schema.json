@@ -1,0 +1,11 @@
+{
+    "cpp_name": "CharacterDef",
+    "id_enum": "CharacterId",
+    "namespace": "Fighter",
+    "fields": {
+        "max_health": {"type": "int", "min": 1},
+        "max_ultimate": {"type": "int", "min": 0, "default": 100},
+        "sprite": {"type": "asset"},
+        "abilities": {"type": "ref", "registry": "abilities", "list": 4}
+    }
+}

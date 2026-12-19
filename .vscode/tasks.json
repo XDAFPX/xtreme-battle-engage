@@ -32,6 +32,23 @@
 			"target": "device",
 			"problemMatcher": [],
 			"label": "Build and Run on selected device"
+		},
+		{
+			"label": "Compile data run",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"tools/compile_data.py"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared",
+				"clear": true
+			}
 		}
 	]
 }

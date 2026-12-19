@@ -1,0 +1,9 @@
+{
+    "cpp_name": "AbilityDef",
+    "id_enum": "AbilityId",
+    "namespace": "Fighter",
+    "fields": {
+        "cooldown_ms": {"type": "int", "min": 0},
+        "damage": {"type": "int", "min": 0, "default": 1}
+    }
+}
